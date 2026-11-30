@@ -11,6 +11,7 @@ import {
   Phone,
 } from "lucide-react";
 import Roofline from "./Roofline";
+import HiddenTicket from "./festive/HiddenTicket";
 import { whatsappUrl, ENQUIRY_MESSAGE } from "@/lib/whatsapp";
 
 export default function Footer() {
@@ -19,7 +20,10 @@ export default function Footer() {
     <footer className="bg-ink text-bone">
       <div className="container-site py-20">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+          <div className="relative">
+            {/* A hiding place for the seasonal ticket — tucked under the
+                roofline mark. See lib/festive.js. */}
+            <HiddenTicket spot="footer-roofline" className="left-[160px] top-1" />
             <Roofline
               color="#EBE6D4"
               className="mb-6 h-16 w-44"
@@ -123,7 +127,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-bone/15 pt-8 text-xs text-taupe sm:flex-row sm:items-center">
+        <div className="relative mt-16 flex flex-col items-start justify-between gap-4 border-t border-bone/15 pt-8 text-xs text-taupe sm:flex-row sm:items-center">
+          <HiddenTicket spot="footer-legal" className="-top-1 right-0 sm:right-auto sm:left-1/2" />
           <p>© {year} CITYMORE HOMES LIMITED. All rights reserved.</p>
           <p className="font-sans uppercase tracking-eyebrow">
             Refined living, realised

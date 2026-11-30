@@ -23,6 +23,11 @@ module.exports = {
           DEFAULT: "#A8A290",
           dark: "#6F6A5A",
         },
+        // Seasonal accents (December campaign) — the same reds and golds as
+        // the printed festive flyers, so the site and the posts match.
+        holly: "#7A1E2B",
+        pine: "#1F4D35",
+        gold: "#C9A227",
       },
       fontFamily: {
         display: ["var(--font-fraunces)", "Georgia", "serif"],

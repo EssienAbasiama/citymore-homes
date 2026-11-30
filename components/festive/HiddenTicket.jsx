@@ -1,0 +1,56 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { useFestive } from "./FestiveProvider";
+
+/**
+ * The thing people are hunting for.
+ *
+ * Drop it anywhere inside a `relative` parent, give it an id from
+ * TICKET_SPOTS and position it with `className`. Only the one spot drawn for
+ * this page load renders, so the ticket moves on every refresh. It renders
+ * nothing outside the festive window either, so the page goes back to normal
+ * on its own in January.
+ *
+ * It is a real <button> with a label: findable by keyboard and screen reader
+ * on purpose — a hunt that locks out those visitors is just a broken link.
+ */
+export default function HiddenTicket({ spot, className = "" }) {
+  const { active, found, openTicket, spot: chosen } = useFestive();
+  const reduce = useReducedMotion();
+
+  if (!active || chosen !== spot) return null;
+
+  return (
+    <motion.button
+      type="button"
+      onClick={openTicket}
+      aria-label={found ? "Open the golden ticket you found" : "A hidden golden ticket — open it"}
+      title={found ? "Your golden ticket" : undefined}
+      className={`group absolute z-20 flex h-8 w-8 items-center justify-center rounded-full outline-none ${className}`}
+      initial={false}
+      animate={
+        reduce
+          ? { opacity: found ? 0.9 : 0.35 }
+          : { opacity: found ? [0.85, 1, 0.85] : [0.14, 0.4, 0.14], scale: found ? 1 : [1, 1.08, 1] }
+      }
+      transition={
+        reduce
+          ? { duration: 0.2 }
+          : { duration: found ? 2.6 : 4.2, repeat: Infinity, ease: "easeInOut" }
+      }
+      whileHover={{ opacity: 1, scale: 1.35 }}
+      whileFocus={{ opacity: 1, scale: 1.35 }}
+      whileTap={{ scale: 0.92 }}
+    >
+      {/* Glow */}
+      <span className="pointer-events-none absolute inset-0 rounded-full bg-gold/35 blur-md transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 md:opacity-0" />
+      <svg viewBox="0 0 24 24" className="relative h-4 w-4 text-gold" aria-hidden="true">
+        <path
+          d="M12 2.6l2.47 5.9 6.38.52-4.85 4.2 1.47 6.23L12 16.1l-5.47 3.35 1.47-6.23-4.85-4.2 6.38-.52z"
+          fill="currentColor"
+        />
+      </svg>
+    </motion.button>
+  );
+}

@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowDown } from "lucide-react";
 import Roofline from "./Roofline";
+import HiddenTicket from "./festive/HiddenTicket";
 import { RevealText, Counter } from "./Motion";
 import { whatsappUrl, VIEWING_MESSAGE } from "@/lib/whatsapp";
 
@@ -106,8 +107,10 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.3, duration: 0.8 }}
-          className="mt-8 grid max-w-2xl grid-cols-3 gap-x-4 gap-y-5 border-t border-bone/15 pt-5 sm:mt-16 sm:gap-x-6 sm:pt-8"
+          className="relative mt-8 grid max-w-2xl grid-cols-3 gap-x-4 gap-y-5 border-t border-bone/15 pt-5 sm:mt-16 sm:gap-x-6 sm:pt-8"
         >
+          {/* A hiding place for the seasonal ticket. See lib/festive.js. */}
+          <HiddenTicket spot="hero" className="-top-5 right-0" />
           <Stat
             value={<Counter to={4} suffix="+" />}
             label="Years developing"

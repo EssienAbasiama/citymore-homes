@@ -5,6 +5,9 @@
 :root {
   --bone: #ebe6d4;
   --ink: #0a0a0a;
+  /* Height of the seasonal notice bar; the fixed navbar sits below it.
+     FestiveBar sets this while it is up, and clears it on dismiss. */
+  --festive-bar-h: 0px;
 }
 
 * {
@@ -95,6 +98,19 @@ html.lenis body {
 /* Display headline kerning */
 .font-display {
   letter-spacing: -0.01em;
+}
+
+/* Punches the two notches out of the festive ticket. Masking (rather than
+   two circles coloured like the background) is what lets the blurred
+   backdrop show through the cut-outs. Unsupported browsers just get a
+   plain-edged card. */
+.ticket-notch {
+  -webkit-mask-image: radial-gradient(circle 13px at 0% 53%, transparent 98%, #000 100%),
+    radial-gradient(circle 13px at 100% 53%, transparent 98%, #000 100%);
+  mask-image: radial-gradient(circle 13px at 0% 53%, transparent 98%, #000 100%),
+    radial-gradient(circle 13px at 100% 53%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 @media (prefers-reduced-motion: reduce) {
