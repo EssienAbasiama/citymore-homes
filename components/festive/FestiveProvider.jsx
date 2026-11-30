@@ -1,7 +1,13 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { STORAGE_FOUND, festiveOverride, isFestiveSeason, pickTicketSpot } from "@/lib/festive";
+import {
+  STORAGE_FOUND,
+  festiveOverride,
+  isFestiveSeason,
+  pickTicketSpot,
+  ticketSpotOverride,
+} from "@/lib/festive";
 
 const FestiveContext = createContext({
   active: false,
@@ -33,7 +39,18 @@ export default function FestiveProvider({ children }) {
     // Drawn once per app mount, so every refresh or return visit hides the
     // ticket somewhere else. It survives in-app navigation on purpose —
     // otherwise it would jump away while someone was walking the site.
-    setSpot(pickTicketSpot());
+    const previewing = override !== null;
+    const forced = previewing ? ticketSpotOverride() : null;
+    const chosen = forced || pickTicketSpot();
+    setSpot(chosen);
+
+    // While previewing, say where it went — hunting blind to test the reveal
+    // is nobody's idea of a good time. Silent for real visitors.
+    if (previewing) {
+      console.info(
+        `[festive] ticket is hiding at: ${chosen}${forced ? " (pinned via ?ticket=)" : ""}`,
+      );
+    }
 
     try {
       setFound(window.localStorage.getItem(STORAGE_FOUND) === "1");
