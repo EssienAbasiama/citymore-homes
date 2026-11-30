@@ -48,13 +48,22 @@ export default function HiddenTicket({ spot, className = "" }) {
       {/* A soft halo it always carries: over photography a bare 18px mark has
           nothing to separate it from the picture behind. */}
       <span className="pointer-events-none absolute inset-0 rounded-full bg-gold/30 opacity-70 blur-[10px] transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+      {/* A ticket, not a star — people are told to look for a golden ticket,
+          so the mark should be the thing they were told to find. The notched
+          silhouette is what reads at this size; the perforation slots are cut
+          out with evenodd. */}
       <svg
         viewBox="0 0 24 24"
-        className="relative h-[18px] w-[18px] text-gold drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+        className="relative h-[19px] w-[19px] text-gold drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
         aria-hidden="true"
       >
         <path
-          d="M12 2.6l2.47 5.9 6.38.52-4.85 4.2 1.47 6.23L12 16.1l-5.47 3.35 1.47-6.23-4.85-4.2 6.38-.52z"
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z
+             M13.65 7.6a.65.65 0 0 0-1.3 0v1.7a.65.65 0 0 0 1.3 0Z
+             M13.65 11.15a.65.65 0 0 0-1.3 0v1.7a.65.65 0 0 0 1.3 0Z
+             M13.65 14.7a.65.65 0 0 0-1.3 0v1.7a.65.65 0 0 0 1.3 0Z"
           fill="currentColor"
         />
       </svg>

@@ -131,6 +131,14 @@ export async function POST(request) {
 
     if (error) {
       console.error("Resend send error (festive claim):", error);
+      // A rejected key is a misconfiguration, not a blip: telling the visitor
+      // to "try again" would have them retry forever against a wall.
+      if (error.statusCode === 401 || error.statusCode === 403) {
+        return NextResponse.json(
+          { error: "We can't take claims right now. Please email hello@citymorehomes.com." },
+          { status: 503 },
+        );
+      }
       return NextResponse.json(
         { error: "Couldn't send your details. Please try again." },
         { status: 502 },
