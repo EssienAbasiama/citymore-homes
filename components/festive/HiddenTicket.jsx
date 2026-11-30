@@ -27,12 +27,14 @@ export default function HiddenTicket({ spot, className = "" }) {
       onClick={openTicket}
       aria-label={found ? "Open the golden ticket you found" : "A hidden golden ticket — open it"}
       title={found ? "Your golden ticket" : undefined}
-      className={`group absolute z-20 flex h-8 w-8 items-center justify-center rounded-full outline-none ${className}`}
+      className={`group absolute z-20 flex h-9 w-9 items-center justify-center rounded-full outline-none ${className}`}
       initial={false}
+      // Faint enough to be missed at a glance, bright enough to be FOUND —
+      // at 0.14 it vanished entirely against the hero photograph.
       animate={
         reduce
-          ? { opacity: found ? 0.9 : 0.35 }
-          : { opacity: found ? [0.85, 1, 0.85] : [0.14, 0.4, 0.14], scale: found ? 1 : [1, 1.08, 1] }
+          ? { opacity: found ? 0.95 : 0.55 }
+          : { opacity: found ? [0.9, 1, 0.9] : [0.4, 0.9, 0.4], scale: found ? 1 : [1, 1.12, 1] }
       }
       transition={
         reduce
@@ -43,9 +45,14 @@ export default function HiddenTicket({ spot, className = "" }) {
       whileFocus={{ opacity: 1, scale: 1.35 }}
       whileTap={{ scale: 0.92 }}
     >
-      {/* Glow */}
-      <span className="pointer-events-none absolute inset-0 rounded-full bg-gold/35 blur-md transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 md:opacity-0" />
-      <svg viewBox="0 0 24 24" className="relative h-4 w-4 text-gold" aria-hidden="true">
+      {/* A soft halo it always carries: over photography a bare 18px mark has
+          nothing to separate it from the picture behind. */}
+      <span className="pointer-events-none absolute inset-0 rounded-full bg-gold/30 opacity-70 blur-[10px] transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+      <svg
+        viewBox="0 0 24 24"
+        className="relative h-[18px] w-[18px] text-gold drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+        aria-hidden="true"
+      >
         <path
           d="M12 2.6l2.47 5.9 6.38.52-4.85 4.2 1.47 6.23L12 16.1l-5.47 3.35 1.47-6.23-4.85-4.2 6.38-.52z"
           fill="currentColor"
