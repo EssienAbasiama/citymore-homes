@@ -47,7 +47,7 @@ export default function Navbar() {
         initial={{ y: -90 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-smooth ${
+        className={`fixed inset-x-0 top-[var(--festive-bar-h,0px)] z-50 transition-all duration-500 ease-smooth ${
           scrolled
             ? "bg-bone/85 backdrop-blur-md border-b border-ink/10 py-3"
             : "bg-transparent py-5"

@@ -3,6 +3,8 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FestiveProvider from "@/components/festive/FestiveProvider";
+import FestiveLayer from "@/components/festive/FestiveLayer";
 
 const fraunces = Fraunces({
   subsets: ["latin", "vietnamese"],
@@ -40,11 +42,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <body className="font-sans antialiased">
-        <SmoothScroll>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-        </SmoothScroll>
+        {/* Seasonal — see lib/festive.js. Switches itself off after the window. */}
+        <FestiveProvider>
+          <FestiveLayer />
+          <SmoothScroll>
+            <Navbar />
+            <main>{children}</main>
+            <Footer />
+          </SmoothScroll>
+        </FestiveProvider>
       </body>
     </html>
   );
